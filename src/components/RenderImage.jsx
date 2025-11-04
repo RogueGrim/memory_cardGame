@@ -1,6 +1,3 @@
-import { useEffect, useState } from "react"
-import { getImages } from "../data/data"
-
 function randomiser(){
     let Num = []
     for(let i=0; i<10; i++){
@@ -10,22 +7,15 @@ function randomiser(){
 }
 
 //componnent to render Images
-function RenderImage(){
-
-    const [Data, setData] = useState([])
-    const [num, setNum] =useState(randomiser())
-    
-    useEffect(()=>{
-        getImages()
-        .then((res)=>setData(res)) //resolves the promise and sets the array into state
-    },[])
+function RenderImage({Data,handleClick}){
+    const num = randomiser()
     return(
         <>
             {
                 Data.length > 0 ? (
-                    num.map((e)=>(
-                        <div className="imageCard" key={Data[e].id}>
-                            <img className="image" src={Data[e].url} alt="GIF" />
+                    num.map((img,i)=>(
+                        <div className="imageCard" key={i} id={Data[img].id} onClick={(e)=>handleClick(e)}>
+                            <img className="image" src={Data[img].url} alt="GIF" id={Data[img].id} />
                         </div>
                     ))
                 ):(<p>Loading Images...</p>)    

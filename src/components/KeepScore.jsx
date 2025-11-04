@@ -1,9 +1,9 @@
 //component to display score
-function KeepScore({current,best}){
+function KeepScore({currentScore,bestScore}){
     return(
         <div className="score">
-            <p>Current Score: {current}</p>
-            <p>Best Score: {best}</p>
+            <p>Current Score: {currentScore}</p>
+            <p>Best Score: {bestScore}</p>
         </div>
     )
 }
