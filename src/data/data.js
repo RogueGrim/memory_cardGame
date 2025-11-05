@@ -1,5 +1,3 @@
-import { createClient } from "pexels"
-
 class Image{
     constructor(id,url){
         this.id = id
@@ -9,9 +7,10 @@ class Image{
 //function to fetch gifs Asynchronously 
 async function getImages() {
     try{
-        const client = createClient('qeCIdWKBFMNzM9G09AFOLhzi95DIdDbElu8WOt1Gg7DU2UzlVI849R9w')
-        const query = 'Nature'
-        const data = await client.photos.search({query,per_page:20})
+        const key ='qeCIdWKBFMNzM9G09AFOLhzi95DIdDbElu8WOt1Gg7DU2UzlVI849R9w'
+        const url = `https://api.pexels.com/v1/search?query=Nature&per_page=20`;
+        const res = await fetch(url,{headers:{Authorization:`Bearer ${key}`}})
+        const data = await res.json()
         const images = data.photos.map((img,i)=>new Image(i,img.src.portrait))
         return images
     }catch(err){
